@@ -31,11 +31,18 @@ export async function highlightDocument(document, format = 'html') {
   return visit(document);
 }
 
+export async function readDocument(stream) {
+  // Decode across pipe chunks: a UTF-8 character can span two buffers.
+  stream.setEncoding('utf8');
+  let input = '';
+  for await (const chunk of stream) input += chunk;
+  return JSON.parse(input);
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    let input = '';
-    for await (const chunk of process.stdin) input += chunk;
-    process.stdout.write(JSON.stringify(await highlightDocument(JSON.parse(input), process.argv[2] ?? 'html')));
+    const document = await readDocument(process.stdin);
+    process.stdout.write(JSON.stringify(await highlightDocument(document, process.argv[2] ?? 'html')));
   } catch (error) {
     console.error(`Rapira highlighting failed: ${error.message}`);
     process.exitCode = 1;

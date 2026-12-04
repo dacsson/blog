@@ -233,3 +233,21 @@ body.wide-post { --max-w: 1320px; }
   body.wide-post { max-width: none; padding: 0; color: #000; background: #fff; }
   .code-pair pre { max-height: none; overflow: visible; white-space: pre-wrap; }
 }
+
+
+/* Historical scans and VM screenshots share a canvas without cropping. */
+.image-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin: 1.5rem 0; }
+.image-panel { min-width: 0; }
+.wide-post .image-pair figure { margin: 0; }
+.wide-post .image-pair img { width: 100%; height: 28rem; object-fit: contain; object-position: center; margin: 0 0 0.5rem; }
+.wide-post .image-pair--truck img { height: 48rem; }
+@media (max-width: 900px) {
+  .image-pair { grid-template-columns: minmax(0, 1fr); }
+  .wide-post .image-pair img { height: auto; max-height: 32rem; }
+  .wide-post .image-pair--truck img { max-height: 48rem; }
+}
+@media print {
+  .image-pair { break-inside: avoid; }
+  .wide-post .image-pair img { height: 7cm; }
+  .wide-post .image-pair--truck img { height: 12cm; }
+}

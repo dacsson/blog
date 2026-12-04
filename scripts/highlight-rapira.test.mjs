@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { highlightDocument } from './highlight-rapira.mjs';
+import { PassThrough } from 'node:stream';
+import { setImmediate as nextTurn } from 'node:timers/promises';
+import { highlightDocument, readDocument } from './highlight-rapira.mjs';
 
 const code = (language, source, id = '') => ({ t: 'CodeBlock', c: [[id, [language], []], source] });
 const document = blocks => ({ 'pandoc-api-version': [1, 23, 1], meta: {}, blocks });
@@ -30,4 +32,17 @@ test('other languages remain available for Pandoc highlighting', async () => {
 test('non-HTML outputs preserve code blocks', async () => {
   const input = document([code('rapira', 'вывод: 1')]);
   assert.deepEqual(await highlightDocument(input, 'latex'), input);
+});
+
+
+test('stdin reader preserves Cyrillic across a split UTF-8 character', async () => {
+  const expected = document([code('rapira', 'вывод: "кириллица"')]);
+  const bytes = Buffer.from(JSON.stringify(expected));
+  const boundary = bytes.indexOf(Buffer.from('кириллица')) + 1;
+  const stream = new PassThrough();
+  const reading = readDocument(stream);
+  stream.write(bytes.subarray(0, boundary));
+  await nextTurn();
+  stream.end(bytes.subarray(boundary));
+  assert.deepEqual(await reading, expected);
 });
