@@ -1,0 +1,11 @@
+{
+  "name": "safonoff-blog",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "make all",
+    "test": "node --test scripts/highlight-rapira.test.mjs"
+  },
+  "devDependencies": { "shiki": "4.6.0" }
+}

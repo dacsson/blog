@@ -212,3 +212,24 @@ footer {
   color: var(--accent);
   font-size: 0.85rem;
 }
+
+
+/* Complete comparison programs stay readable without widening other posts. */
+body.wide-post { --max-w: 1320px; }
+.code-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin: 1rem 0 1.5rem; }
+.code-panel { min-width: 0; }
+.code-panel > p { margin-bottom: 0.5rem; }
+.code-pair pre { max-height: 46rem; overflow: auto; font-size: 0.82rem; line-height: 1.5; tab-size: 4; }
+.wide-post img { display: block; max-width: 100%; height: auto; margin: 1rem auto; }
+.wide-post figure { margin: 1rem 0; }
+.wide-post figcaption { color: var(--accent); font-size: 0.85rem; text-align: center; }
+.wide-post table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin-bottom: 1rem; }
+.wide-post th, .wide-post td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
+@media (max-width: 900px) {
+  .code-pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .toc, nav, footer, .heading-link { display: none; }
+  body.wide-post { max-width: none; padding: 0; color: #000; background: #fff; }
+  .code-pair pre { max-height: none; overflow: visible; white-space: pre-wrap; }
+}
